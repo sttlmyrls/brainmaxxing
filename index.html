@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Brainmaxxing — Tagesmission</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F7F7F5">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brainmaxxing">
+<style>
+  /* Design-System: D3-Motion Light Tokens (@heyyashd) — neutrale Flächen,
+     ein einziger Signal-Akzent, konzentrische Radien, tabellarische Ziffern. */
+  :root {
+    --bg-app: #F7F7F5;
+    --bg-tray: #EEEEEA;
+    --bg-card: #FFFFFF;
+    --bg-input: #FCFCFB;
+    --bg-hover: rgba(0, 0, 0, 0.04);
+
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --border-medium: rgba(0, 0, 0, 0.12);
+
+    --text-primary: #141416;
+    --text-secondary: #5C5C58;
+    --text-muted: #8B8B87;
+
+    --signal: #2F5BFF;
+    --signal-hover: #1D4ED8;
+    --signal-subtle: #EEF2FF;
+    --success: #16A34A;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -4px rgba(0, 0, 0, 0.06);
+    --shadow-sheet: 0 24px 64px -12px rgba(0, 0, 0, 0.18);
+
+    --r-sheet: 24px;
+    --r-card: 20px;
+    --r-tile: 14px;
+    --r-btn: 10px;
+    --r-sm: 8px;
+    --r-xs: 6px;
+    --r-pill: 9999px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: light; }
+  ::selection { background: var(--signal-subtle); }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+  body {
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    padding: 32px 16px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+
+  .num, .stat-num, .caption, #progressText, #progressPct, .next {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* ---------- Masthead ---------- */
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .mark {
+    width: 46px; height: 46px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: var(--r-tile);
+    box-shadow: var(--shadow-card);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mark svg { display: block; }
+  h1 { font-size: 17px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
+  .dateline { font-size: 12.5px; color: var(--text-muted); margin-top: 1px; }
+
+  .stats { display: flex; gap: 8px; }
+  .stat {
+    background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--r-card);
+    box-shadow: var(--shadow-card); padding: 10px 18px 9px; text-align: center; min-width: 88px;
+  }
+  .stat-num { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .stat-label { display: block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 2px; }
+  .stat.is-streak .stat-num { color: var(--signal); }
+
+  /* ---------- Panels & Section-Tags ---------- */
+  .panel {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--r-card); box-shadow: var(--shadow-card);
+    padding: 20px; margin-bottom: 14px;
+  }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle); border-radius: var(--r-pill);
+    padding: 3px 10px; margin-bottom: 12px;
+  }
+  .section-tag .src { color: var(--signal); }
+  .section-tag .src.off { color: var(--text-muted); }
+
+  .brief-text { font-size: 14.5px; color: var(--text-secondary); }
+
+  /* ---------- Progress ---------- */
+  .progress { margin-bottom: 16px; }
+  .progress-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
+  .bar { height: 4px; border-radius: var(--r-pill); background: var(--bg-tray); overflow: hidden; }
+  .bar > div { height: 100%; width: 0; border-radius: var(--r-pill); background: var(--signal); }
+
+  /* ---------- Aufgaben ---------- */
+  .task {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 18px; box-shadow: var(--shadow-card);
+    padding: 14px; margin-bottom: 10px;
+    display: flex; gap: 12px; align-items: flex-start;
+    transition: opacity 0.18s ease-out, border-color 0.18s ease-out;
+  }
+  .task.done { opacity: 0.58; }
+
+  .chk {
+    flex: 0 0 auto; width: 24px; height: 24px; margin-top: 1px;
+    background: var(--bg-card); border: 1.5px solid rgba(0, 0, 0, 0.18);
+    border-radius: var(--r-xs); cursor: pointer; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+  }
+  .chk:hover { border-color: var(--signal); }
+  .chk:active { transform: scale(0.94); }
+  .chk svg { display: block; width: 14px; height: 14px; }
+  .chk path {
+    stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; fill: none;
+  }
+  .chk.on { background: var(--signal); border-color: var(--signal); }
+
+  .task-body { flex: 1; min-width: 0; }
+  .task-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .task-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; position: relative; display: inline-block; }
+  .task-title::after {
+    content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 1.5px;
+    background: rgba(0, 0, 0, 0.4); transform: scaleX(0); transform-origin: left center;
+  }
+  .task.done .task-title::after { transform: scaleX(1); transition: transform 0.22s ease-out; }
+  .caption {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--text-muted); margin-top: 3px;
+  }
+  .caption .sep { margin: 0 5px; color: var(--border-medium); }
+  .task-desc { font-size: 13.5px; color: var(--text-secondary); margin-top: 7px; }
+
+  .swap {
+    flex: 0 0 auto; background: none; border: none; cursor: pointer;
+    font: inherit; font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+    padding: 2px 4px; margin-top: 2px; transition: color 0.15s ease-out;
+  }
+  .swap:hover { color: var(--signal); }
+
+  /* ---------- Reflexion ---------- */
+  .reflection textarea {
+    width: 100%; min-height: 92px; resize: vertical; margin-top: 4px;
+    background: var(--bg-input); border: 1px solid var(--border-medium); border-radius: var(--r-sm);
+    color: var(--text-primary); padding: 11px 12px; font: inherit; font-size: 14px; line-height: 1.55;
+  }
+  .reflection textarea:focus { outline: none; border-color: var(--signal); }
+  .reflection textarea::placeholder { color: var(--text-muted); }
+  .refl-prompt { font-size: 14.5px; color: var(--text-primary); font-weight: 500; letter-spacing: -0.005em; }
+  .journal-saved { font-size: 12px; font-weight: 600; color: var(--success); margin-top: 7px; min-height: 15px; }
+
+  /* ---------- Celebration ---------- */
+  .celebrate { text-align: center; padding: 26px 20px; }
+  .celebrate h2 { font-size: 21px; font-weight: 750; letter-spacing: -0.03em; }
+  .celebrate h2 .streak-n { color: var(--signal); }
+  .celebrate p { font-size: 13.5px; color: var(--text-muted); margin-top: 4px; }
+
+  .next { font-size: 12px; color: var(--text-muted); text-align: center; margin: 16px 0 22px; }
+
+  /* ---------- Buttons ---------- */
+  footer { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    flex: 1 1 auto; text-align: center; cursor: pointer; font: inherit;
+    font-size: 13px; font-weight: 600; letter-spacing: -0.005em;
+    background: var(--bg-card); color: var(--text-primary);
+    border: 1px solid var(--border-medium); border-radius: var(--r-btn);
+    padding: 11px 14px;
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+  }
+  .btn:hover { background: var(--bg-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--signal); border-color: transparent; color: #FFFFFF;
+    position: relative;
+  }
+  .btn-primary:hover { background: var(--signal-hover); }
+  .btn-primary .label-b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(3px); transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
+  .btn-primary .label-a { display: block; transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
+  .btn-primary.is-copied .label-a { opacity: 0; transform: translateY(-3px); }
+  .btn-primary.is-copied .label-b { opacity: 1; transform: translateY(0); }
+
+  .hint { text-align: center; color: var(--text-muted); font-size: 11.5px; margin-top: 18px; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 12px);
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--r-tile); box-shadow: var(--shadow-card);
+    padding: 10px 18px; font-size: 13px; font-weight: 600; letter-spacing: -0.005em;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.18s ease-out;
+    z-index: 50; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ---------- Modal ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 40; padding: 16px;
+    background: rgba(20, 20, 22, 0.32);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal .box {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--r-sheet); box-shadow: var(--shadow-sheet);
+    width: 100%; max-width: 480px; padding: 24px;
+    max-height: 90vh; overflow: auto;
+  }
+  .modal h2 { font-size: 18px; font-weight: 750; letter-spacing: -0.02em; margin-bottom: 3px; }
+  .modal .sub { color: var(--text-muted); font-size: 13px; margin-bottom: 16px; }
+  .modal ul { margin: 0 0 16px 16px; font-size: 13.5px; color: var(--text-secondary); }
+  .modal li { margin-bottom: 6px; }
+  .modal label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+  .modal input[type="text"] {
+    width: 100%; background: var(--bg-input); border: 1px solid var(--border-medium);
+    border-radius: var(--r-sm); color: var(--text-primary);
+    padding: 10px 12px; font: inherit; font-size: 14px;
+  }
+  .modal input[type="text"]:focus { outline: none; border-color: var(--signal); }
+  .modal .rowend { display: flex; gap: 8px; margin-top: 18px; }
+  .modal button {
+    flex: 1; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600;
+    border: 1px solid var(--border-medium); border-radius: var(--r-btn);
+    background: var(--bg-card); color: var(--text-primary); padding: 11px 16px;
+    transition: background-color 0.15s ease-out;
+  }
+  .modal button:hover { background: var(--bg-hover); }
+  .modal button.primary { background: var(--signal); border-color: transparent; color: #FFFFFF; }
+  .modal button.primary:hover { background: var(--signal-hover); }
+
+  .hidden { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <circle cx="7" cy="17" r="3.2" stroke="#2F5BFF" stroke-width="1.7"/>
+          <circle cx="17" cy="7" r="3.2" stroke="#2F5BFF" stroke-width="1.7"/>
+          <path d="M9.3 14.7 L14.7 9.3" stroke="#2F5BFF" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Brainmaxxing</h1>
+        <p class="dateline" id="dateline"></p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat is-streak"><span class="stat-num" id="streakNum">0</span><span class="stat-label">Streak</span></div>
+      <div class="stat"><span class="stat-num" id="levelName">–</span><span class="stat-label" id="levelLbl">Level</span></div>
+    </div>
+  </header>
+
+  <section class="panel" id="briefing"></section>
+
+  <div class="progress">
+    <div class="progress-head"><span id="progressText">0/0 erledigt</span><span id="progressPct">0%</span></div>
+    <div class="bar"><div id="progressBar"></div></div>
+  </div>
+
+  <div id="tasks"></div>
+
+  <section class="panel reflection" id="reflection"></section>
+  <section class="panel celebrate hidden" id="celebrate"></section>
+  <p class="next" id="nextLevel"></p>
+
+  <footer>
+    <button class="btn btn-primary" id="btnStatus">
+      <span class="label-a">Status kopieren</span><span class="label-b">Kopiert</span>
+    </button>
+    <button class="btn" id="btnBackup">Backup</button>
+    <button class="btn" id="btnImport">Backup laden</button>
+    <button class="btn" id="btnFields">Lernfelder</button>
+  </footer>
+  <p class="hint">Tägliches Briefing um 07:00 via Vibe · Läuft komplett offline · Fortschritt lokal im Browser</p>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="box">
+    <h2 id="modalTitle"></h2>
+    <div class="sub" id="modalSub"></div>
+    <div id="modalBody"></div>
+    <div class="rowend" id="modalActions"></div>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" class="hidden">
+<div class="toast" id="toast"></div>
+
+<script src="engine.js"></script>
+<script src="plan.js"></script>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+<script>
+  /* PWA: Service Worker registrieren (nur auf https / localhost, nicht auf file://) */
+  if ('serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+</script>
+</body>
+</html>

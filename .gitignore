@@ -1,0 +1,7 @@
+# Persönliche Daten bleiben lokal (Repo ist öffentlich)
+profil.md
+
+# macOS / Entwicklung
+.DS_Store
+node_modules/
+*.log
