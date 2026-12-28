@@ -1,27 +1,43 @@
-# 🧠 Brainmaxxing — Dein täglicher Gehirn-Trainer
+# Brainmaxxing — Dein täglicher Gehirn-Trainer
 
 Ein Tutor-System nach den 8 Prinzipien des Brainmaxxing-Posts — übersetzt in
 konkrete, abhakbare Aufgaben mit ehrlichem Fundament. Läuft komplett offline.
 
+**Web-App:** **https://sttlmyrls.github.io/brainmaxxing/**
+**Code:** https://github.com/sttlmyrls/brainmaxxing
+
 ## Schnellstart
 
-1. **`index.html` doppelklicken** (oder rechtsklicken → Öffnen mit → Chrome/Safari).
+1. **Web-App öffnen** (Link oben) — oder lokal `index.html` doppelklicken; beides funktioniert identisch.
 2. Beim ersten Start Lernfelder eintragen (z.B. Spanisch, Gitarre, Statistik).
 3. Aufgaben abhaken, abends die Reflexion schreiben — erst dann zählt der Tag.
-4. **"📋 Status kopieren"** drücken und den Text im Vibe-Chat pasten.
+4. **"Status kopieren"** drücken und den Text im Vibe-Chat pasten.
    Der Tutor liest ihn beim nächsten Briefing und passt den Plan an.
+
+## Als App installieren (PWA)
+
+Die Web-App ist eine Progressive Web App — Manifest, Icons und Service Worker
+sind mit dabei. Einmal installiert läuft sie wie eine native App, auch offline:
+
+| Gerät | So geht's |
+|-------|-----------|
+| iPhone / iPad | In Safari: Teilen → **"Zum Home-Bildschirm"** |
+| Android / Chrome | Menü → **"App installieren"** |
+| Mac | Chrome/Edge: Install-Icon in der Adressleiste · Safari 17+: Ablage → **"Zum Dock hinzufügen"** |
+
+Der Service Worker (Network-First mit Offline-Fallback) sorgt dafür, dass
+tägliche Updates immer laden und die App ohne Netz weiterläuft.
 
 ## Dein Tagesrhythmus
 
 | Wann | Was |
 |------|-----|
-| 07:00 | Tutor-Briefing via Vibe (persönlicher Plan, direkt auch in der App sichtbar) |
-| Tagsüber | Haupt-Challenge + 2 Mikro-Aufgaben (↻-Button tauscht die Haupt-Aufgabe, wenn sie nicht passt) |
+| 07:00 | Tutor-Briefing via Vibe — der Plan wird per `git push` auf GitHub veröffentlicht und erscheint in der App |
+| Tagsüber | Haupt-Challenge + Mikro-Aufgaben ("Tauschen" zieht eine Variante, wenn eine Aufgabe nicht passt) |
 | Abends | 2-Minuten-Reflexion in der App, dann Status kopieren |
 
 Die App funktioniert auch ganz ohne Vibe — sie generiert dann ihren eigenen
-deterministischen Tagesplan ("Standard-Plan"). Das Vibe-Briefing um 07:00 setzt
-persönliche Akzente oben drüber.
+deterministischen Tagesplan ("Standard-Plan").
 
 ## Die 8 Prinzipien
 
@@ -34,21 +50,8 @@ Siehe `curriculum.md` — das Lehrbuch des Tutors mit Wochenrotation und Leveln:
 ## Streak & Level
 
 - Ein Tag zählt, wenn **alle Aufgaben abgehakt** und die **Reflexion geschrieben** ist.
-- Streak = aufeinanderfolgende complete Tage. Ein Riss ist kein Drama — Rebuild statt Strafe.
-- Level: Rookie (ab Tag 0) → Operator (7) → Beast (14) → Unchained (28). Härtere Aufgaben automatisch.
-
-## Dateien
-
-| Datei | Zweck |
-|-------|-------|
-| `index.html` | Die App — öffnen und loslegen |
-| `engine.js` | Aufgaben-Engine (deterministisch, offline, keine Abhängigkeiten) |
-| `app.js` | UI-Logik: Abhaken, Streak, Journal, Status, Backup |
-| `motion.js` | Spring-Physics-Engine für Bewegungen (D3-Motion-Presets) |
-| `plan.js` | Tagesbriefings vom Tutor (werden täglich um 07:00 aktualisiert) |
-| `curriculum.md` | Lehrbuch: Prinzipien, Rotation, Level, Anpassungsregeln |
-| `profil.md` | Deine Einstellungen, Lernfelder, Ziele, Verlauf — der Tutor pflegt es |
-| `test-engine.js`, `test-app-smoke.js` | Test-Suiten — laufen mit `node test-engine.js` bzw. `node test-app-smoke.js` |
+- Streak = aufeinanderfolgende vollständige Tage. Ein Riss ist kein Drama — Rebuild statt Strafe.
+- Level: Rookie (ab Tag 0) → Operator (7) → Beast (14) → Unchained (28). Aufgaben werden automatisch härter.
 
 ## Design
 
@@ -61,10 +64,34 @@ keine Glows, keine Emoji-Chrome.
 
 ## Daten & Backup
 
-Fortschritt und Journal liegen im **localStorage deines Browsers** (nur lokal,
-kein Cloud-Upload). Empfehlung: gelegentlich **💾 Backup** klicken und die
-JSON-Datei aufheben — mit **📂 Backup laden** ist alles wiederherstellbar.
-Beim Wechsel des Browsers erst Backup, dann Import.
+Fortschritt und Journal liegen im **localStorage deines Browsers** — pro
+Browser und Gerät. Die Web-App und die lokale Datei sind deshalb zwei getrennte
+Datenbestände; bleib bei einem, oder übertrage den Stand per Backup.
+
+Empfehlung: gelegentlich **Backup** klicken (JSON-Datei aufheben), mit
+**Backup laden** ist alles wiederherstellbar — auch auf einem anderen Gerät.
+
+## Dateien
+
+| Datei | Zweck |
+|-------|-------|
+| `index.html` | Die App — öffnen und loslegen |
+| `engine.js` | Aufgaben-Engine (deterministisch, offline, keine Abhängigkeiten) |
+| `app.js` | UI-Logik: Abhaken, Streak, Journal, Status, Backup |
+| `motion.js` | Spring-Physics-Engine für Bewegungen (D3-Motion-Presets) |
+| `plan.js` | Tagesbriefings vom Tutor (werden täglich um 07:00 gepusht) |
+| `manifest.webmanifest`, `sw.js`, `icons/` | PWA: Installierbarkeit + Offline-Betrieb |
+| `scripts/gen-icons.js` | Icon-Generator (PNG ohne Abhängigkeiten, `node scripts/gen-icons.js`) |
+| `curriculum.md` | Lehrbuch: Prinzipien, Rotation, Level, Anpassungsregeln |
+| `profil.md` | Einstellungen, Lernfelder, Ziele, Verlauf — **nur lokal, per .gitignore ausgesperrt** |
+| `test-engine.js`, `test-app-smoke.js` | Test-Suiten — laufen mit `node test-*.js` |
+
+## Datenschutz
+
+Das Repo ist öffentlich, enthält aber keine persönlichen Daten: `profil.md`
+bleibt lokal, Begrüßungen im Briefing sind namensfrei. Die App speichert
+alles nur lokal im Browser — keine Cloud, kein Tracking, keine externen
+Schriften oder CDNs.
 
 ## Ehrliche Fußnote
 
