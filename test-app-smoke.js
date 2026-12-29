@@ -1,4 +1,5 @@
-/* Headless-Boot-Smoke: prüft, dass app.js ohne DOM-Crash bootet und korrekt rendert. */
+/* Headless-Boot-Smoke: prüft, dass app.js ohne DOM-Crash bootet und korrekt rendert.
+   Datum-unabhängig: der Tutor-Plan wird live aus plan.js gelesen (täglicher Cron-Lauf). */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -8,6 +9,21 @@ let fails = 0;
 function check(cond, msg) {
   if (cond) console.log('  ✓ ' + msg);
   else { console.error('  ✗ FEHLER: ' + msg); fails++; }
+}
+
+function pad(n) { return String(n).padStart(2, '0'); }
+const todayStr = (() => {
+  const d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+})();
+
+/* Heutigen Tutor-Plan aus plan.js extrahieren (unabhängig vom Boot-Vorgang) */
+function readTutorPlanToday() {
+  const w = {};
+  try {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'plan.js'), 'utf8'), { window: w }, { filename: 'plan.js' });
+    return w.TUTOR_PLAN && w.TUTOR_PLAN[todayStr];
+  } catch (e) { return null; }
 }
 
 /* --- DOM-Stubs --- */
@@ -81,20 +97,25 @@ const A = boot(null);
 check(renderLog.some(h => h.includes('Deine Lernfelder')), 'Onboarding-Modal wird gerendert');
 check(!!A.store['brainmax_state_v1'], 'Zustand wird in localStorage persistiert');
 
-console.log('Boot B — onboarded, Tutor-Plan für heute:');
+console.log('Boot B — onboarded, Tutor-Plan für heute (' + todayStr + '):');
+const tp = readTutorPlanToday();
+check(!!tp, 'plan.js hat einen Eintrag für heute');
 const B = boot({ fields: ['Spanisch', 'Gitarre'], onboarded: true, days: {} });
 const htmlB = renderLog.join('\n');
-check(htmlB.includes('Tag 1 — willkommen im Programm'), 'Tutor-Briefing (Gruß) erscheint');
-check(htmlB.includes('Lernblock mit aktivem Abruf — Tag 1'), 'Tagesmission aus plan.js erscheint');
-check(htmlB.includes('2-Minuten-Frosch'), 'Mikro-Aufgabe erscheint');
-check(htmlB.includes('Warum machst du das hier eigentlich'), 'Abendreflexion erscheint');
+if (tp) {
+  const greetSnippet = tp.greeting.split('—')[0].trim();
+  check(htmlB.includes(greetSnippet), 'Tutor-Briefing (Gruß) erscheint');
+  check(htmlB.includes(tp.tasks[0].title), 'Erste Aufgabe aus plan.js erscheint');
+  check(htmlB.includes(tp.tasks[tp.tasks.length - 1].title), 'Letzte Aufgabe aus plan.js erscheint');
+  check(htmlB.includes(tp.reflection), 'Abendreflexion aus plan.js erscheint');
+}
 check(htmlB.includes('Vom Tutor'), 'Badge "Vom Tutor" sichtbar');
 check(htmlB.includes('class="caption"'), 'Aufgaben-Caption gerendert (Prinzip · Minuten)');
 check(!htmlB.includes('{field}'), 'kein Platzhalter im gerenderten HTML');
 check(!htmlB.includes('undefined'), 'kein "undefined" im gerenderten HTML');
 const parsedB = JSON.parse(B.store['brainmax_state_v1']);
-check(parsedB.days['2026-12-28'].plan.source === 'tutor', 'Tagesplan wird eingefroren (source=tutor)');
-check(parsedB.days['2026-12-28'].plan.tasks.length === 3, '3 Aufgaben im gespeicherten Plan');
+check(parsedB.days[todayStr] && parsedB.days[todayStr].plan.source === 'tutor', 'Tagesplan wird eingefroren (source=tutor)');
+if (tp) check(parsedB.days[todayStr].plan.tasks.length === tp.tasks.length, 'alle Aufgaben im gespeicherten Plan');
 
 console.log('Boot C — ohne Tutor-Eintrag (Offline-Fallback):');
 const C = boot({ fields: [], onboarded: true, days: {} }, { tutorPlan: false });
@@ -103,8 +124,8 @@ check(htmlC.includes('Standard-Plan'), 'Fallback auf Standard-Plan klappt');
 check(htmlC.includes('Tauschen'), 'Engine-Plan bietet Tauschen-Button');
 check(htmlC.includes('Min</div>'), 'Minuten in der Caption');
 const parsedC = JSON.parse(C.store['brainmax_state_v1']);
-check(parsedC.days['2026-12-28'].plan.source === 'engine', 'Fallback-Plan wird als engine gespeichert');
-check(parsedC.days['2026-12-28'].plan.tasks.length === 3, 'Fallback: Haupt + 2 Mikros');
+check(parsedC.days[todayStr] && parsedC.days[todayStr].plan.source === 'engine', 'Fallback-Plan wird als engine gespeichert');
+check(parsedC.days[todayStr].plan.tasks.length === 3, 'Fallback: Haupt + 2 Mikros');
 
 if (fails > 0) { console.error(`\n${fails} TEST(S) FEHLGESCHLAGEN`); process.exit(1); }
 console.log('\nApp-Boot-Smoke bestanden ✅');

@@ -37,5 +37,32 @@ window.TUTOR_PLAN = {
       }
     ],
     reflection: 'Ein Satz: Warum machst du das hier eigentlich?'
+  },
+  '2026-12-29': {
+    greeting: 'Tag 2 — Dienstag ist Frosch-Tag: Erst die widerliche Aufgabe, dann der Rest des Tages. Drei Aufgaben, gut 30 Minuten. Wenn Tag 1 gelaufen ist: unten "Status kopieren" drücken und im Vibe-Chat absenden — dann fließt dein Stand ins nächste Briefing.',
+    tasks: [
+      {
+        id: 'd2-frosch',
+        principle: 3,
+        minutes: 15,
+        title: 'Friss den Frosch',
+        desc: 'Die Aufgabe, die du heute am liebsten auf morgen schieben würdest: als ERSTES, 15-Minuten-Timebox. Kein Handy vorher, kein Postfach als Ausrede. Danach ein Satz: Was hat der Aufschub dich bisher gekostet?'
+      },
+      {
+        id: 'd2-feynman',
+        principle: 1,
+        minutes: 5,
+        title: '60-Sekunden-Feynman',
+        desc: 'Erkläre LAUT in 60 Sekunden, was du gestern im Lernblock gelernt hast — nur aus dem Kopf. Zimmereinander oder Wand, Hauptsache ohne Notizen. Wenn es hakt: genau die Stelle ist dein nächster Lernpunkt.'
+      },
+      {
+        id: 'd2-hardmode',
+        principle: 6,
+        minutes: 5,
+        title: 'Hard-Mode-Mikro',
+        desc: 'Wähle heute 3x die unbequemere Option: Treppe statt Aufzug, stehen statt sitzen, Wasser statt Zucker — oder deine eigenen drei. Abends kurz prüfen: War es würdiger als es sich angefühlt hat?'
+      }
+    ],
+    reflection: 'Was war heute die härteste Sache — und was genau hat sie dir gegeben?'
   }
 };
