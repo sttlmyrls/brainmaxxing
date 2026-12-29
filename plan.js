@@ -39,7 +39,7 @@ window.TUTOR_PLAN = {
     reflection: 'Ein Satz: Warum machst du das hier eigentlich?'
   },
   '2026-12-29': {
-    greeting: 'Tag 2 — Dienstag ist Frosch-Tag: Erst die widerliche Aufgabe, dann der Rest des Tages. Drei Aufgaben, gut 30 Minuten. Wenn Tag 1 gelaufen ist: unten "Status kopieren" drücken und im Vibe-Chat absenden — dann fließt dein Stand ins nächste Briefing.',
+    greeting: 'Kein Vorwurf, wenn Tag 1 liegen blieb — der Streak startet heute. Dienstag bleibt Frosch-Tag, und der Lernblock von gestern kommt in der Kompakt-Version mit dazu. Drei Aufgaben, gut 35 Minuten. Abhaken, abends reflektieren, Status kopieren — mehr braucht Tag 1 nicht.',
     tasks: [
       {
         id: 'd2-frosch',
@@ -49,11 +49,11 @@ window.TUTOR_PLAN = {
         desc: 'Die Aufgabe, die du heute am liebsten auf morgen schieben würdest: als ERSTES, 15-Minuten-Timebox. Kein Handy vorher, kein Postfach als Ausrede. Danach ein Satz: Was hat der Aufschub dich bisher gekostet?'
       },
       {
-        id: 'd2-feynman',
+        id: 'd2-lernblock',
         principle: 1,
-        minutes: 5,
-        title: '60-Sekunden-Feynman',
-        desc: 'Erkläre LAUT in 60 Sekunden, was du gestern im Lernblock gelernt hast — nur aus dem Kopf. Zimmereinander oder Wand, Hauptsache ohne Notizen. Wenn es hakt: genau die Stelle ist dein nächster Lernpunkt.'
+        minutes: 15,
+        title: 'Lernblock-Kompakt',
+        desc: 'Ein Thema, das dich gerade reizt: 10 Minuten lernen, dann 5 Minuten PAUSE — dann alles aus dem Kopf aufschreiben, ohne in die Notizen zu schauen. Was fehlt, ist automatisch dein Lernplan für morgen.'
       },
       {
         id: 'd2-hardmode',
