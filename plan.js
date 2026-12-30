@@ -64,5 +64,32 @@ window.TUTOR_PLAN = {
       }
     ],
     reflection: 'Was war heute die härteste Sache — und was genau hat sie dir gegeben?'
+  },
+  '2026-12-30': {
+    greeting: 'Tag 3 — und heute machen wir es dir leicht: drei kurze Aufgaben, gut 20 Minuten. Mittwoch ist Autopilot-Aus-Tag: beobachten, benennen, Alternativen finden. Und wichtig: Falls gestern gelaufen ist, unten "Status kopieren" drücken und absenden — dann steht der Streak auf 1.',
+    tasks: [
+      {
+        id: 'd3-autopilot',
+        principle: 4,
+        minutes: 10,
+        title: 'Autopilot-Log',
+        desc: 'Notiere 3 Momente, in denen du heute auf Autopilot reagiert hast (Handy-Griff, Jammern, Ablenkung, Trostkonsum). Formuliere je die bewusste Alternative: Was hättest du stattdessen getan? Nur beobachten, nichts umdekorieren.'
+      },
+      {
+        id: 'd3-fix',
+        principle: 8,
+        minutes: 5,
+        title: '5-Min-Fix',
+        desc: 'Repariere oder räum EINE kleine Sache, die du normalerweise ignorierst. Entropie gewinnt nicht durch Drama, sondern durch Kleinkram.'
+      },
+      {
+        id: 'd3-reframe',
+        principle: 5,
+        minutes: 5,
+        title: 'Ein-Satz-Reframe',
+        desc: 'Ein Satz ins Journal: Was ist heute schiefgelaufen — und wofür ist es gut? Ein echter, konkreter Grund reicht. Kein Zwangsoptimismus.'
+      }
+    ],
+    reflection: 'Woran hast du heute gemerkt, dass du auf Autopilot warst?'
   }
 };
