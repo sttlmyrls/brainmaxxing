@@ -91,5 +91,25 @@ window.TUTOR_PLAN = {
       }
     ],
     reflection: 'Woran hast du heute gemerkt, dass du auf Autopilot warst?'
+  },
+  '2026-12-31': {
+    greeting: 'Silvester — der einzige Tag im Jahr, an dem Reflexion gesellschaftsfähig ist. Zwei Aufgaben, gut 20 Minuten, und der Optimismus-Hack von heute ist ein Jahresrückblick in Beweisform. Falls diese Woche schon Aufgaben gelaufen sind: unten "Status kopieren" drücken und absenden — der Streak dankt es dir.',
+    tasks: [
+      {
+        id: 'd4-beweis',
+        principle: 5,
+        minutes: 15,
+        title: 'Jahres-Beweis-Liste',
+        desc: 'Blick zurück auf 2026: Notiere 5 Dinge, die du dieses Jahr geschafft hast, die du Ende 2025 für unwahrscheinlich gehalten hättest. Klein zählt auch. Wenn du bei 5 stockst — weiter graben, sie existieren. Wer Beweise sammelt, füttert nicht die Zweifel.'
+      },
+      {
+        id: 'd4-muster',
+        principle: 7,
+        minutes: 5,
+        title: 'Muster-Blitz: Das Jahr',
+        desc: 'Ein Satz: Welches Muster hat sich 2026 wiederholt — was lief immer wieder gut, was ist immer wieder gekippt? Ein Muster, benannt, ist halb verstanden.'
+      }
+    ],
+    reflection: 'Welches Muster nimmst du mit ins neue Jahr — und welches lässt du hier?'
   }
 };
