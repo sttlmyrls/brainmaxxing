@@ -111,5 +111,25 @@ window.TUTOR_PLAN = {
       }
     ],
     reflection: 'Welches Muster nimmst du mit ins neue Jahr — und welches lässt du hier?'
+  },
+  '2027-01-01': {
+    greeting: 'Frohes neues Jahr — Tag 1 am saubereren Brett. Heute ist Anfänger-Stolz-Tag: die allererste Einheit deines 2027er-Vorsatzes, ungeschickt und trotzdem. Zwei Aufgaben, gut 15 Minuten. Und denk dran: "Status kopieren" ist das einzige Signal, das der Tutor sieht — ohne Status rät er weiter ins Blaue.',
+    tasks: [
+      {
+        id: 'd5-anfaenger',
+        principle: 2,
+        minutes: 10,
+        title: 'Anfänger-Start',
+        desc: 'Nimm deinen Vorsatz für 2027 (oder das, was gestern von der Beweis-Liste nachgezogen hat) und mach die ERSTE Einheit: 10 Minuten, egal wie schlecht. Kein Tutorial-Marathon vorher, keine Ausrüstung, kein Plan. Tag 1 heißt: ungeschickt sein ist Pflicht, nicht Fehler.'
+      },
+      {
+        id: 'd5-abruf',
+        principle: 1,
+        minutes: 5,
+        title: 'Feierabend-Abruf',
+        desc: 'Schreib aus dem Kopf 3 Dinge auf, die du heute gelernt hast — ohne Nachschauen. Wer nichts findet, hat konsumiert statt gelernt. Auch der Anfänger-Start von heute zählt als Lernen.'
+      }
+    ],
+    reflection: 'Tag 1 deines Vorsatzes: Was hat sich anders angefühlt als erwartet?'
   }
 };
