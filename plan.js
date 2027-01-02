@@ -131,5 +131,25 @@ window.TUTOR_PLAN = {
       }
     ],
     reflection: 'Tag 1 deines Vorsatzes: Was hat sich anders angefühlt als erwartet?'
+  },
+  '2027-01-02': {
+    greeting: 'Samstag, Tag 2 des Jahres — und der Tutor hat gestern leider gefehlt (kein aktives Vibe, kein Briefing). Dafür heute alles im Plan: Es ist Muster-Kammerjäger-Tag. Zwei Aufgaben, gut 15 Minuten, Urlaubsmodus-tauglich.',
+    tasks: [
+      {
+        id: 'd6-analogie',
+        principle: 7,
+        minutes: 10,
+        title: 'Analogie des Tages',
+        desc: 'Nimm EINE News oder Situation deines Tages und benenne, welches historische oder natürliche Muster sich dort wiederholt. Ein Satz reicht — aber er muss sitzen. Geschichte ist der billigste Simulator fürs Leben.'
+      },
+      {
+        id: 'd6-frosch',
+        principle: 3,
+        minutes: 5,
+        title: '2-Minuten-Frosch',
+        desc: 'Die eine Sache, die du seit den Feiertagen vor dir herschiebst: 2 Minuten lang anfangen. JETZT, ohne Plan und ohne Kalender. Nach 2 Minuten darfst du aufhören — darfst, nicht musst.'
+      }
+    ],
+    reflection: 'Was hast du heute gelernt, das du morgen in 3 Sätzen erklären kannst?'
   }
 };
